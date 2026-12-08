@@ -1,0 +1,4 @@
+System,Hit@5,Precision@5,Recall@5,MRR
+Dense,0.75,0.25,0.5625,0.5833
+Hybrid,0.5,0.15,0.4167,0.3333
+Hybrid + Rewrite + Reranker,1.0,0.25,0.7292,0.8333

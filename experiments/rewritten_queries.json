@@ -1,0 +1,14 @@
+{
+    "Q1": "What is the difference between a learning system and a classical rule-based programmed system? How does a machine learning system learn patterns from data instead of relying on explicitly programmed rules?",
+    "Q2": "What are the three main types of machine learning: supervised learning, unsupervised learning, and reinforcement learning? Explain their basic differences.",
+    "Q3": "How does backpropagation train a neural network? Explain how gradients are calculated using the chain rule and how weights are updated using gradient descent.",
+    "Q4": "What makes training deep neural networks difficult? Explain vanishing gradients, exploding gradients, optimization challenges, and difficulties in learning across multiple layers.",
+    "Q5": "How does convolution work in a convolutional neural network (CNN)? Explain filters or kernels, sliding over input data, feature maps, and extracting local patterns.",
+    "Q6": "How does the Transformer self-attention mechanism work? Explain queries, keys, values, attention scores, scaled dot-product attention, and how each token uses information from other tokens.",
+    "Q7": "Explain the difference between BERT and GPT in terms of attention masking. BERT uses bidirectional attention and can see the entire input sentence. GPT uses causal masking and can only attend to previous tokens. Compare encoder-only and decoder-only language models.",
+    "Q8": "How are embeddings used in semantic search and retrieval? Explain how text is converted into dense vector representations and how vector similarity is used to retrieve semantically related documents.",
+    "Q9": "How does a diffusion model generate images? Explain the forward process of adding noise to data and the reverse process of iterative denoising to generate a new image.",
+    "Q10": "What is the difference between supervised learning and reinforcement learning? Compare labeled training examples with learning through actions, rewards, and interaction with an environment.",
+    "Q11": "What is Reinforcement Learning from Human Feedback (RLHF)? Explain human preference comparisons, reward model training, policy optimization, and why RLHF is used to align language model outputs with human preferences.",
+    "Q12": "What is the difference between explainability and fairness in AI? Explain how explainability helps people understand model decisions, while fairness concerns bias, discrimination, and equitable outcomes across different groups."
+}

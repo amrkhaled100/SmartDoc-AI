@@ -1,0 +1,33 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# ChromaDB
+experiments/chroma_db/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+# Source PDF - keep local unless redistribution is authorized
+experiments/data/CS433_AI_Book.pdf

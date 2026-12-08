@@ -1,0 +1,459 @@
+[
+    {
+        "id": "Q1",
+        "question": "What distinguishes a learning system from a classically programmed system?",
+        "relevant_chunk_ids": [
+            "chunk_58"
+        ],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_58",
+                "page": 20,
+                "content": "11\nWeek 1 — From Classical AI to Learning Systems\nLearning Outcomes\nBy the end of this week you should be able to:\n1. Explain what distinguishes a learning system from a classically programmed one.\n2. Describe the four eras of AI and state the limitation each one removed.\n3. Classify a problem as supervised, unsupervised or reinforcement learning from the data it\nprovides.\n4. Name the five components of every learning system and identify them in a piece of code.\n5. Explain what “learning the representation” means and why it replaced feature engineering.\n6. Use tensors: rank, shape, and the rule for matrix multiplication.\n7. Run and modify a PyTorch program, and read a shape error.\n1.1 What changed\nYour Artificial Intelligence course taught you to write the intelligence down. A* search encodes a\nstrategy; a logic base encodes facts and rules; a Bayesian network encodes dependencies you chose.\nIn every case a human decided what the system knows, and the machine applied it."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_60",
+                "page": 21,
+                "content": "12\nDefinition\nMachine learning is the construction of programs whose behaviour is determined by data rather\nthan by explicit instructions.\nFormally, a system learns from experience 𝐸 with respect to task 𝑇 and performance measure 𝑃 if\nits performance at 𝑇, as measured by 𝑃, improves with 𝐸. (Tom Mitchell, 1997.)\nThe definition is worth taking literally, because it names the three things you must identify in every\nproject: the task, the experience (data), and the measure. If you cannot state all three, you do not\nyet have a machine-learning problem.\n1.2 Four eras\nEach era removed the limitation of the one before it.\nEra\nWho writes what\nLimitation it removed\nLimitation it kept\nSymbolic AI (1956–\n1990s)\nhumans write the rules\n—\ncannot handle\nperception, or\nexceptions\nStatistical ML (1990s–\n2010s)\nhumans write the\nfeatures, the machine\nlearns the weights\nrules no longer need\narticulating\nfeature engineering is\nslow and domain-\nspecific\nDeep learning (2012–)\nthe machine learns the"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_62",
+                "page": 22,
+                "content": "13\nGrey: what your prerequisite covered. Coloured: this course.\nNothing in the grey row is obsolete. A* still routes vehicles, logic still drives verification, and\nprobability underlies every model in this course. What changed is that the perception and\nrepresentation layers are now learned.\n1.3 The three paradigms\nWhich paradigm you are in is decided by what the data contains, not by how the task feels.\nSupervised learning\nEach example comes with the correct answer. The model learns a mapping 𝑓: 𝑋→𝑌.\nEach row is one example; the last column is the target.\n•\nClassification — 𝑦 is a category. Is this email spam? Which of 1,000 objects is in this image?\nWhich token comes next?\n•\nRegression — 𝑦 is a number. What will this house sell for? How many units will we ship?\nSupervised learning covers Weeks 2–8 of this course. Even a language model is supervised: the\n“label” for each position is simply the next token in the text, which the data provides for free."
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_76",
+                "page": 29,
+                "content": "20\n4. Break it, then explain it. Do each of the following separately and record what happens and\nwhy:\n1. delete optimiser.zero_grad();\n2. set lr=10.0;\n3. remove the nn.ReLU() layer;\n4. evaluate on X_train instead of X_test.\n5. Replace Iris with load_wine() (13 features, 3 classes). What single number in the model must\nchange, and why?\n6. For each of the following, state the paradigm and justify it from the data: predicting\ntomorrow’s temperature; grouping news articles by topic; teaching a robot arm to grasp;\ndetecting fraudulent transactions given past labelled fraud.\nSummary\n• Classical programming applies rules a human wrote; machine learning derives the rules from\nexamples. The reason is that we cannot articulate what we do when we perceive.\n• Mitchell’s definition names the three things every project must state: task, experience (data),\nperformance measure.\n• Four eras: symbolic → statistical → deep → foundation models. Each moved one more\ncomponent from designed to learned."
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_257",
+                "page": 121,
+                "content": "112\nWeek 11 — Reinforcement Learning and RLHF\nLearning Outcomes\nBy the end of this week you should be able to:\n1. Formulate a problem as a Markov decision process and identify states, actions, rewards and\nthe discount factor.\n2. Explain credit assignment and exploration, and why they are the two central difficulties of RL.\n3. Derive and apply the Q-learning update rule.\n4. Distinguish value-based, policy-based and actor-critic methods, and say when each is\nappropriate.\n5. Explain deep Q-networks and why experience replay and a target network are needed.\n6. Describe the RLHF pipeline and justify the use of pairwise comparisons.\n7. Explain reward hacking and the role of the KL penalty.\n8. Compare RLHF with DPO and state what alignment training can and cannot achieve.\n11.1 A third kind of learning\nThree paradigms, distinguished by what the feedback tells you.\nWeeks 2–10 were almost entirely supervised: the right answer existed, and the loss measured the"
+            }
+        ]
+    },
+    {
+        "id": "Q2",
+        "question": "What are the three main types of machine learning?",
+        "relevant_chunk_ids": [],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_60",
+                "page": 21,
+                "content": "12\nDefinition\nMachine learning is the construction of programs whose behaviour is determined by data rather\nthan by explicit instructions.\nFormally, a system learns from experience 𝐸 with respect to task 𝑇 and performance measure 𝑃 if\nits performance at 𝑇, as measured by 𝑃, improves with 𝐸. (Tom Mitchell, 1997.)\nThe definition is worth taking literally, because it names the three things you must identify in every\nproject: the task, the experience (data), and the measure. If you cannot state all three, you do not\nyet have a machine-learning problem.\n1.2 Four eras\nEach era removed the limitation of the one before it.\nEra\nWho writes what\nLimitation it removed\nLimitation it kept\nSymbolic AI (1956–\n1990s)\nhumans write the rules\n—\ncannot handle\nperception, or\nexceptions\nStatistical ML (1990s–\n2010s)\nhumans write the\nfeatures, the machine\nlearns the weights\nrules no longer need\narticulating\nfeature engineering is\nslow and domain-\nspecific\nDeep learning (2012–)\nthe machine learns the"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_76",
+                "page": 29,
+                "content": "20\n4. Break it, then explain it. Do each of the following separately and record what happens and\nwhy:\n1. delete optimiser.zero_grad();\n2. set lr=10.0;\n3. remove the nn.ReLU() layer;\n4. evaluate on X_train instead of X_test.\n5. Replace Iris with load_wine() (13 features, 3 classes). What single number in the model must\nchange, and why?\n6. For each of the following, state the paradigm and justify it from the data: predicting\ntomorrow’s temperature; grouping news articles by topic; teaching a robot arm to grasp;\ndetecting fraudulent transactions given past labelled fraud.\nSummary\n• Classical programming applies rules a human wrote; machine learning derives the rules from\nexamples. The reason is that we cannot articulate what we do when we perceive.\n• Mitchell’s definition names the three things every project must state: task, experience (data),\nperformance measure.\n• Four eras: symbolic → statistical → deep → foundation models. Each moved one more\ncomponent from designed to learned."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_58",
+                "page": 20,
+                "content": "11\nWeek 1 — From Classical AI to Learning Systems\nLearning Outcomes\nBy the end of this week you should be able to:\n1. Explain what distinguishes a learning system from a classically programmed one.\n2. Describe the four eras of AI and state the limitation each one removed.\n3. Classify a problem as supervised, unsupervised or reinforcement learning from the data it\nprovides.\n4. Name the five components of every learning system and identify them in a piece of code.\n5. Explain what “learning the representation” means and why it replaced feature engineering.\n6. Use tensors: rank, shape, and the rule for matrix multiplication.\n7. Run and modify a PyTorch program, and read a shape error.\n1.1 What changed\nYour Artificial Intelligence course taught you to write the intelligence down. A* search encodes a\nstrategy; a logic base encodes facts and rules; a Bayesian network encodes dependencies you chose.\nIn every case a human decided what the system knows, and the machine applied it."
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_62",
+                "page": 22,
+                "content": "13\nGrey: what your prerequisite covered. Coloured: this course.\nNothing in the grey row is obsolete. A* still routes vehicles, logic still drives verification, and\nprobability underlies every model in this course. What changed is that the perception and\nrepresentation layers are now learned.\n1.3 The three paradigms\nWhich paradigm you are in is decided by what the data contains, not by how the task feels.\nSupervised learning\nEach example comes with the correct answer. The model learns a mapping 𝑓: 𝑋→𝑌.\nEach row is one example; the last column is the target.\n•\nClassification — 𝑦 is a category. Is this email spam? Which of 1,000 objects is in this image?\nWhich token comes next?\n•\nRegression — 𝑦 is a number. What will this house sell for? How many units will we ship?\nSupervised learning covers Weeks 2–8 of this course. Even a language model is supervised: the\n“label” for each position is simply the next token in the text, which the data provides for free."
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_7",
+                "page": 6,
+                "content": "5\nNumber\nof the\nWeek\nScientific content of the\ncourse\n(Course Topics)\nTotal\nWeekly\nHours\nExpected number of the Learning Hours\nTheoreti\ncal\nteaching\n(lectures/di\nscussion\ngroups/\n......)\nTrain\ning\n(Practi\ncal/Cli\nnical/\n......)\nSelf-learning\n(Tasks/ Assignments/\nProjects/ ...)\nOther\n(to be\ndetermined)\n1\nFrom Classical AI to Learning\nSystems.\n3\n2\n2\nLab: environment set-\nup; tensors in\nPyTorch.\n2\nMachine Learning\nFoundations: data, evaluation,\ngeneralisation.\n3\n2\n2\nLab:\ntrain/validation/test\nsplit, metrics and\nbaselines with scikit-\nlearn.\n3\nNeural Networks and\nBackpropagation.\n3\n2\n2\nLab: reproduce a\nhand-worked forward\nand backward pass in\nPyTorch.\n4\nTraining Deep Networks.\n3\n2\n2\nLab: learning-rate\nsweep and\nregularisation on\nFashion-MNIST.\n5\nConvolutional Networks and\nComputer Vision.\n3\n2\n2\nLab: convolution by\nhand vs. conv2d;\noutput shapes; a small\nCNN.\n6\nSequence Models: from\nRNNs to Attention.\n3\n2\n2\nLab: attention function\nby hand and in code;\nRNN memory limits.\n7"
+            }
+        ]
+    },
+    {
+        "id": "Q3",
+        "question": "How does backpropagation update neural network weights?",
+        "relevant_chunk_ids": [],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_117",
+                "page": 52,
+                "content": "permanently dead, and fix it with nn.LeakyReLU().\nSummary\n• A neuron computes 𝑧= 𝒘⋅𝒙+ 𝑏 then 𝑎= 𝜎(𝑧); a layer does this for many neurons at once as\n𝒙𝑊+ 𝒃.\n• Without a non-linearity, stacked linear layers collapse into one. XOR is the standard proof\nthat one neuron is not enough.\n• ReLU is the default because its derivative is exactly 1 where active; sigmoid’s is at most 0.25,\nwhich causes vanishing gradients in deep stacks.\n• Backpropagation is the chain rule evaluated right to left, so each intermediate derivative is\ncomputed once.\n• The update is 𝜃←𝜃−𝜂  ∂𝐿/ ∂𝜃; always verify that the loss actually fell.\n• A dead ReLU zeroes every gradient behind it — the weights feeding it stop learning.\n• nn.CrossEntropyLoss and nn.BCEWithLogitsLoss expect logits; never add a softmax or sigmoid\nto the model as well.\n• loss.backward() is automatic differentiation performing exactly the derivation you did by hand.\nSelf-check"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_107",
+                "page": 47,
+                "content": "38\nBackpropagation is not a new idea — it is the chain rule with a good evaluation order.\nGoing right to left means the quantity ∂𝐿/ ∂(this layer’s output) is computed once and reused for\nevery parameter in that layer. That is what turns an exponential amount of work into one pass.\nWorked Example — Backward pass, same numbers\nStep 1 — the loss. With 𝐿= 1 2\n⁄ (𝑦̂ −𝑦)2:\n∂𝐿\n∂𝑦̂ = 𝑦̂ −𝑦= 0.35 −1.0 = −𝟎. 𝟔𝟓\nStep 2 — the output layer. 𝑦̂ = ℎ1𝑉1 + ℎ2𝑉2 + 𝑏2 where 𝑉= 𝑊2:\n∂𝐿\n∂𝑉1\n= ∂𝐿\n∂𝑦̂ ⋅ℎ1 = −0.65 × 0.7 = −𝟎. 𝟒𝟓𝟓\n∂𝐿\n∂𝑉2\n= −0.65 × 0 = 𝟎\n∂𝐿\n∂𝑏2\n= −0.65 × 1 = −𝟎. 𝟔𝟓\nStep 3 — back into the hidden activations.\n∂𝐿\n∂ℎ1\n= −0.65 × 𝑉1 = −0.65(0.5) = −𝟎. 𝟑𝟐𝟓,   ∂𝐿\n∂ℎ2\n= −𝟎. 𝟑𝟐𝟓\nStep 4 — through the ReLU. ReLU′(𝑧1) = 1 because 𝑧1 > 0; ReLU′(𝑧2) = 0 because 𝑧2 < 0:\n∂𝐿\n∂𝑧1\n= −0.325 × 1 = −𝟎. 𝟑𝟐𝟓,   ∂𝐿\n∂𝑧2\n= −0.325 × 0 = 𝟎\nStep 5 — the first layer. 𝑧𝑗= 𝑥1𝑊1,1𝑗+ 𝑥2𝑊1,2𝑗+ 𝑏1𝑗, so ∂𝑧𝑗/ ∂𝑊1,𝑖𝑗= 𝑥𝑖:\n∂𝐿\n∂𝑊1\n= [𝑥1\n𝑥2] [∂𝐿∂𝑧1\n⁄\n∂𝐿∂𝑧2\n⁄\n] = [1.0\n2.0] [−0.325\n0] = [−0.325\n0\n−0.650\n0]\n∂𝐿\n∂𝒃1\n= [−0.325\n0]"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_99",
+                "page": 42,
+                "content": "33\nWeek 3 — Neural Networks and Backpropagation\nLearning Outcomes\nBy the end of this week you should be able to:\n1. Describe a single artificial neuron and write its computation in vector form.\n2. Explain why a non-linear activation is essential, using XOR as the argument.\n3. Compare sigmoid, tanh and ReLU, and justify ReLU from the shape of its derivative.\n4. Compute a forward pass by hand for a small network.\n5. Derive backpropagation from the chain rule and compute the gradients by hand.\n6. Perform one gradient-descent update and verify that the loss decreased.\n7. Implement the same network twice — in NumPy from scratch, and in PyTorch — and confirm\nthe gradients agree.\n3.1 One neuron\nA linear function followed by a non-linearity. Everything else in this course is repetition of this.\nDefinition\nAn artificial neuron computes\n𝑧= 𝒘⋅𝒙+ 𝑏= ∑𝑤𝑖\n𝑛\n𝑖=1\n𝑥𝑖+ 𝑏,   𝑎= 𝜎(𝑧)\nwhere 𝒘 are the weights, 𝑏 the bias, and 𝜎 the activation function."
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_121",
+                "page": 54,
+                "content": "45\n4.2 Vanishing and exploding gradients\nTen layers of sigmoid leave nothing for the first layer to learn from.\nFrom Week 3: backpropagation multiplies one activation derivative per layer.\n∂𝐿\n∂𝑊1\n∝∏𝜎′\n𝐿\nℓ=2\n(𝑧ℓ) 𝑊ℓ\n•\nIf the typical factor is less than 1, the product shrinks geometrically — the early layers\nreceive almost no gradient and never learn. Vanishing gradients.\n•\nIf the typical factor is greater than 1, the product grows geometrically — updates become\nenormous and the loss becomes nan. Exploding gradients.\nProblem\nSymptom\nDefences\nVanishing\nloss falls then stalls; early layers’\nweights barely change\nReLU instead of sigmoid;\ncareful initialisation;\nnormalisation layers; residual\nconnections (Week 5)\nExploding\nloss spikes then becomes nan;\nhuge weight values\ngradient clipping; lower\nlearning rate; normalisation;\ncareful initialisation\nGradient clipping caps the size of the update without changing its direction:\nloss.backward()"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_104",
+                "page": 45,
+                "content": "36\nThe derivative is what backpropagation multiplies.\n𝜎′(𝑧) = 𝜎(𝑧)(1 −𝜎(𝑧)) ≤0.25,  tanh′(𝑧) = 1 −tanh2(𝑧) ≤1,  ReLU′(𝑧) = {1\n𝑧> 0\n0\n𝑧< 0\nKey Idea\nBackpropagation multiplies one derivative per layer. With sigmoid, each layer multiplies the\nsignal by at most 0.25: after ten layers the gradient is scaled by at most 0.2510 ≈10−6 and\nlearning stops. This is the vanishing gradient problem, and it is why deep networks did not\nwork before 2010.\nReLU’s derivative is exactly 1 wherever the unit is active, so gradients pass through unchanged\nhowever deep the network.\nReLU’s cost is the dying ReLU problem: a unit whose input is always negative outputs 0 and has\nderivative 0, so it never updates again. Variants exist — Leaky ReLU (max(0.01𝑧, 𝑧)) and GELU, used\nin transformers (Week 7) — that keep a small gradient on the negative side.\nimport torch.nn as nn\nnn.ReLU() # the default choice for hidden layers\nnn.Sigmoid() # only for a binary output, and usually folded into the loss\nnn.Tanh()"
+            }
+        ]
+    },
+    {
+        "id": "Q4",
+        "question": "Why is training deep neural networks difficult?",
+        "relevant_chunk_ids": [],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_120",
+                "page": 53,
+                "content": "practice, a network built exactly as described will often fail to learn at all.\nThis week is about the gap between “mathematically correct” and “actually trains”. Almost all of it is\na response to one underlying fact:\nKey Idea\nA deep network is a long product. The forward pass multiplies signals through many layers; the\nbackward pass multiplies gradients through the same layers. Products of many numbers either\ncollapse towards zero or explode towards infinity unless something actively holds them near\none.\nEvery technique in this chapter — initialisation, normalisation, residual connections, gradient\nclipping, adaptive optimisers — exists to keep that product under control."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_139",
+                "page": 64,
+                "content": "55\nWeek 5 — Convolutional Networks and Computer\nVision\nLearning Outcomes\nBy the end of this week you should be able to:\n1. Explain why a dense layer is unsuitable for images, on both parameter count and\ngeneralisation grounds.\n2. Compute a convolution by hand and give the output size for any kernel, stride and padding.\n3. Explain parameter sharing, local connectivity and the growth of the receptive field.\n4. Describe max and average pooling and say what invariance they buy.\n5. Trace the lineage LeNet → AlexNet → VGG → ResNet and say what each contributed.\n6. Explain the residual connection and why it makes very deep networks trainable.\n7. Fine-tune a pretrained network on a small dataset, and choose sensible augmentations.\n5.1 Why not just use a dense layer?\nA 32 × 32 RGB image flattens to 32 × 32 × 3 = 3072 numbers. Feeding that to a dense layer of 1000\nunits needs\n3072 × 1000 = 3,072,000 weights"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_157",
+                "page": 73,
+                "content": "64\n• Networks learn a hierarchy: edges → textures → parts → objects, unprompted.\n• Augment only the training set, and only with label-preserving transforms.\n• Transfer learning is the default in practice: freeze, replace the head, train it, then fine-tune at a\nmuch lower rate.\nSelf-check\n1. Give two distinct reasons a dense layer is a poor choice for images.\n2. An input is 64 × 64, kernel 5, padding 2, stride 2. What is the output size?\n3. How many parameters does Conv2d(16, 32, kernel_size=3) have?\n4. What is the receptive field of a unit after three stacked 3 × 3 convolutions with stride 1?\n5. Why did networks deeper than about 20 layers get worse before ResNet, and how does the\nresidual connection fix it?\n6. Why must augmentation not be applied to the test set?\n7. In transfer learning, why train the new head before unfreezing the backbone?\n(Full solutions are in the Week 5 question bank.)"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_68",
+                "page": 25,
+                "content": "2. those hand-designed features are computed for every image;\n3. a classifier (usually an SVM) is trained on the features.\nStep 1 took years of research per domain, and the features did not transfer: the best features for\nfaces were useless for handwriting.\nA deep network removes step 1. Its early layers learn edge detectors, the middle layers learn textures\nand parts, and the late layers learn object-level concepts — and none of it was specified by a\nhuman. The network was told only whether its final answer was right.\nKey Idea\nThis is why the same architecture works for photographs, audio spectrograms, protein sequences\nand text. You are not building a cat detector; you are building a machine that discovers what to\nmeasure.\nThe price is real and worth stating now: deep models need far more data, far more compute, and\nthey are much harder to explain. Week 12 is devoted to that last problem."
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_174",
+                "page": 81,
+                "content": "time than in depth — a vanilla RNN reaches about 10 steps.\n• LSTM adds a cell state updated by addition under gate control, so gradients survive; GRU is a\ncheaper equivalent.\n• Encoder–decoder compresses the whole input into one vector — the bottleneck, which fails\nbeyond ~15 words.\n• Attention = score a query against all keys, softmax, take the weighted sum of values. A soft,\ndifferentiable, learned dictionary lookup.\n• Attention fixed the bottleneck and the long-range decay, but not the sequential computation\n— which is what the transformer removes.\n• Pack padded sequences, or the model learns from the padding.\nSelf-check\n1. Give three properties of sequence data that make a dense layer inappropriate.\n2. Write the RNN update equation and state which matrices are shared across time.\n3. Why is vanishing gradient worse in an RNN over 100 timesteps than in a 50-layer CNN?\n4. Which line of the LSTM equations preserves the gradient, and why?"
+            }
+        ]
+    },
+    {
+        "id": "Q5",
+        "question": "What is the role of convolution in convolutional neural networks?",
+        "relevant_chunk_ids": [],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_156",
+                "page": 72,
+                "content": "generalise across position.\n• A convolution assumes locality and translation invariance, sharing one kernel across all\npositions.\n• Output size = ⌊(𝑊−𝐾+ 2𝑃)/𝑆⌋+ 1. Padding preserves size; stride downsamples.\n• A kernel spans all input channels; a layer has 𝐾2𝐶in𝐶out + 𝐶out parameters.\n• Receptive field grows with depth: stacking small kernels sees globally while staying cheap —\nwhy 3 × 3 is universal.\n• Pooling downsamples and adds translation invariance; global average pooling replaced the\nhuge dense heads.\n• ResNet’s 𝒚= 𝒙+ 𝐹(𝒙) makes the identity the default and gives the gradient a derivative-1\npath."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_140",
+                "page": 64,
+                "content": "A 32 × 32 RGB image flattens to 32 × 32 × 3 = 3072 numbers. Feeding that to a dense layer of 1000\nunits needs\n3072 × 1000 = 3,072,000 weights\nfor one layer, on a tiny image. A modest 224 × 224 photograph would need 150 million. But the\nparameter count is not even the main objection.\nTwo objections, and the convolution answers both.\nKey Idea\nA dense layer treats pixel 5 and pixel 6 as unrelated inputs. It must therefore learn what an edge\nlooks like separately at every position in the image — and a cat in the top-left teaches it\nnothing about a cat in the bottom-right.\nImages have two properties a dense layer ignores:\n• locality — a pixel is related to its neighbours, not to distant pixels;\n• translation invariance — an edge is an edge wherever it appears.\nThe convolution is the layer that assumes both."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_159",
+                "page": 74,
+                "content": "Three properties that break the architectures you already know.\nProperty\nWhy a dense layer fails\nWhy a CNN is not enough\nVariable length\nneeds a fixed input size\nhandles it, but with a fixed\nwindow\nOrder matters\nflattening loses position\nconvolution respects local order\nonly\nLong-range dependencies\nno mechanism for them\nneeds impractical depth to\nreach 40 tokens back\n“The cat that the dog that the child fed chased was black.” The verb agrees with a noun eleven words\nearlier. No fixed window solves this in general, because the distance is unbounded.\nKey Idea\nA sequence model needs a state that persists across positions and weights shared across\npositions, so that a sequence of any length can be processed by one set of parameters."
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_139",
+                "page": 64,
+                "content": "55\nWeek 5 — Convolutional Networks and Computer\nVision\nLearning Outcomes\nBy the end of this week you should be able to:\n1. Explain why a dense layer is unsuitable for images, on both parameter count and\ngeneralisation grounds.\n2. Compute a convolution by hand and give the output size for any kernel, stride and padding.\n3. Explain parameter sharing, local connectivity and the growth of the receptive field.\n4. Describe max and average pooling and say what invariance they buy.\n5. Trace the lineage LeNet → AlexNet → VGG → ResNet and say what each contributed.\n6. Explain the residual connection and why it makes very deep networks trainable.\n7. Fine-tune a pretrained network on a small dataset, and choose sensible augmentations.\n5.1 Why not just use a dense layer?\nA 32 × 32 RGB image flattens to 32 × 32 × 3 = 3072 numbers. Feeding that to a dense layer of 1000\nunits needs\n3072 × 1000 = 3,072,000 weights"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_157",
+                "page": 73,
+                "content": "64\n• Networks learn a hierarchy: edges → textures → parts → objects, unprompted.\n• Augment only the training set, and only with label-preserving transforms.\n• Transfer learning is the default in practice: freeze, replace the head, train it, then fine-tune at a\nmuch lower rate.\nSelf-check\n1. Give two distinct reasons a dense layer is a poor choice for images.\n2. An input is 64 × 64, kernel 5, padding 2, stride 2. What is the output size?\n3. How many parameters does Conv2d(16, 32, kernel_size=3) have?\n4. What is the receptive field of a unit after three stacked 3 × 3 convolutions with stride 1?\n5. Why did networks deeper than about 20 layers get worse before ResNet, and how does the\nresidual connection fix it?\n6. Why must augmentation not be applied to the test set?\n7. In transfer learning, why train the new head before unfreezing the backbone?\n(Full solutions are in the Week 5 question bank.)"
+            }
+        ]
+    },
+    {
+        "id": "Q6",
+        "question": "How does a transformer use self-attention?",
+        "relevant_chunk_ids": [],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_176",
+                "page": 82,
+                "content": "73\nWeek 7 — Transformers\nLearning Outcomes\nBy the end of this week you should be able to:\n1. State the question the transformer answered and why removing recurrence mattered.\n2. Explain self-attention and the roles of the query, key and value projections.\n3. Write scaled dot-product attention and explain the √𝑑𝑘 term.\n4. Compute a small attention matrix by hand.\n5. Explain multi-head attention and why ℎ heads cost the same as one.\n6. Describe the transformer block: attention, feed-forward, residuals and LayerNorm.\n7. Explain positional encoding, the causal mask, and the 𝑂(𝑛2) cost.\nNote\nThe midterm examination is held this week and covers Weeks 1–6. This chapter is examined in\nthe final, not the midterm.\n7.1 The question\nWeek 6 ended with attention solving two of three problems. The remaining one was that an RNN\ncannot be parallelised: 𝒉𝑡 needs 𝒉𝑡−1, so a 1000-token sequence requires 1000 sequential steps\nwhatever hardware you own."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_218",
+                "page": 104,
+                "content": "95\nFew-shot supplies two to five worked examples inside the prompt. This is in-context learning: no\nweights change, yet behaviour changes substantially.\nKey Idea\nExamples communicate format and edge cases far more reliably than describing them in words.\nIf you find yourself writing a paragraph explaining exactly how the output should look, stop and\nwrite two examples of it instead. It is shorter and it works better.\nChain-of-thought prompting\nThe intermediate tokens are not decoration: they are where the computation happens.\nAdding “Let us work through this step by step” — or supplying examples that themselves show the\nreasoning — measurably improves performance on multi-step arithmetic, logic and word problems.\nNote\nWhy it works. A transformer performs a fixed amount of computation per generated token.\nAsking for the answer directly gives the model one forward pass in which to do all the work.\nAsking it to reason first gives it sixty."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_184",
+                "page": 86,
+                "content": "77\nDefinition\nMulti-head attention runs ℎ attention operations in parallel, each with its own 𝑊𝑄, 𝑊𝐾, 𝑊𝑉 of\nwidth 𝑑/ℎ, concatenates the outputs and projects them with 𝑊𝑂:\nMHA(𝑋) = Concat(head1, … , headℎ) 𝑊𝑂\nKey Idea\nBecause each head is 𝑑/ℎ wide, ℎ heads have the same total parameter count and the same\ncost as one full-width head. Multi-head attention is therefore free — you get several relations for\nthe price of one.\nTypical: 𝑑= 512 with ℎ= 8, so each head is 64-dimensional.\nInspecting trained heads shows specialisation: some attend to the previous token, some to the\nsyntactic head of a phrase, some to the antecedent of a pronoun. None of this was specified.\n7.6 The transformer block\nAttention mixes across tokens; the feed-forward layer processes each one alone.\nclass TransformerBlock(nn.Module):\ndef __init__(self, d, n_heads, dropout=0.1):\nsuper().__init__()\nself.ln1 = nn.LayerNorm(d)\nself.attn = nn.MultiheadAttention(d, n_heads, dropout=dropout,\nbatch_first=True)"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_340",
+                "page": 159,
+                "content": "Transfer learning. Reusing a model pretrained on a large dataset for a task with little data. Usually\nthe correct default in vision and language. (Ch. 5)\nTransformer. An architecture built from multi-head self-attention, feed-forward blocks, residual\nconnections and layer normalisation. (Ch. 7)\nUnderfitting. A model too simple for the pattern. Both training and validation errors are high. (Ch. 2)\nVAE. An encoder–decoder trained to compress data into a latent distribution. Used in latent\ndiffusion to provide the compressed space. (Ch. 10)\nValidation set. Data used to choose hyperparameters and to decide when to stop, so the test set\nremains untouched. (Ch. 2)\nVanishing gradient. Gradients shrinking exponentially through depth or time, so early layers or\ndistant positions learn nothing. The problem attention and residual connections solve. (Ch. 6)\nVariance (statistical). Error from sensitivity to the particular training sample. Shows as a large gap"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_193",
+                "page": 90,
+                "content": "move from noise to word-like strings.\n6. Plot the attention matrix of one head in the first and last layers. Describe the difference.\n7. Positional encoding. Train once with it and once without. Report the difference and explain it\nin terms of §7.7.\nSummary\n• The transformer removes recurrence so that all positions compute in parallel — the change\nthat allowed models to scale.\n• Self-attention projects one input into 𝑄, 𝐾, 𝑉: what I want, what I contain, what I pass on.\n• Attention(𝑄, 𝐾, 𝑉) = softmax(𝑄𝐾⊤/√𝑑𝑘)𝑉. The √𝑑𝑘 prevents softmax saturation and is\nessential.\n• The causal mask sets future positions to −∞ before the softmax; it is the only difference\nbetween BERT and GPT.\n• Multi-head attention gives several relations for the same cost, since each head is 𝑑/ℎ wide.\n• The block = LayerNorm → attention → residual → LayerNorm → feed-forward → residual.\nAttention mixes tokens; the FFN processes each alone and holds most of the parameters."
+            }
+        ]
+    },
+    {
+        "id": "Q7",
+        "question": "What is the difference between encoder-only and decoder-only language models?",
+        "relevant_chunk_ids": [
+            "chunk_182"
+        ],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_165",
+                "page": 77,
+                "content": "bidirectional=True, dropout=0.2)\nout, (h_n, c_n) = lstm(x) # out: (batch, seq, 256) - 128 each direction\n6.5 Encoder–decoder, and the bottleneck\nTranslation maps a sequence to a different sequence, of a different length. The standard answer in\n2014 was two RNNs.\nEverything the encoder read must fit into one vector.\nThe encoder reads the input and produces its final hidden state; the decoder is initialised with that\nstate and generates the output one token at a time.\nCommon Mistake\nThe bottleneck. A 5-word sentence and a 50-word sentence both produce a single fixed-size\nvector. Everything the decoder will ever know about the input must be squeezed into those few\nhundred numbers.\nEmpirically, translation quality was acceptable up to about 15 words and then fell away sharply\n— a curve that appeared in every paper of the period and was the clearest statement of the\nproblem."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_249",
+                "page": 117,
+                "content": "than it sounds.\nThe language model is not modified. Only the bridge is trained.\n1. A vision encoder (a Vision Transformer, usually a frozen CLIP encoder) turns the image into\na sequence of patch embeddings.\n2. A small trained projection — often a two-layer MLP — maps those embeddings into the\nlanguage model’s token embedding space.\n3. Those vectors are inserted into the token sequence as if they were tokens.\n4. The language model runs unchanged.\nKey Idea\nAn image becomes a handful of “tokens” that happen not to correspond to any word. The\ntransformer does not care: it consumes a sequence of vectors, and their origin is irrelevant.\nThis is why multimodality arrived so quickly. It did not require a new architecture — only a bridge\nbetween two existing ones, and the bridge is by far the smallest and cheapest component."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_213",
+                "page": 100,
+                "content": "• Decoding is a separate choice: greedy for parsing, temperature + top-p for writing.\n• Retrieve for knowledge, fine-tune for behaviour. LoRA trains ~0.1% of the parameters by\nlearning a low-rank update.\nSelf-check\n1. Why not use characters as tokens? Why not whole words?\n2. Where do the labels for language-model pretraining come from?\n3. What does a scaling law predict, and why did that matter commercially?\n4. Why is a purely pretrained model not a chatbot? What fixes it?\n5. Explain hallucination in terms of the training objective, not as a bug.\n6. When would you use greedy decoding rather than sampling?\n7. A 4096×4096 weight matrix is adapted with LoRA at rank 8. How many parameters are\ntrained, and what fraction is that?\n(Full solutions are in the Week 8 question bank.)"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_194",
+                "page": 90,
+                "content": "Attention mixes tokens; the FFN processes each alone and holds most of the parameters.\n• Attention is order-blind, so positional encoding must be added.\n• Cost is 𝑂(𝑛2) work but 𝑂(1) sequential steps — more work, far less time.\n• Encoder-only (BERT) · decoder-only (GPT — every modern LLM) · encoder–decoder (T5).\nSelf-check\n1. What single limitation of RNNs did the transformer remove, and why did it matter so much?\n2. State the three roles of 𝑄, 𝐾 and 𝑉 in words.\n3. Why divide by √𝑑𝑘? What happens without it when 𝑑𝑘= 512?\n4. Compute softmax(𝑄𝐾⊤/√𝑑𝑘)𝑉 for 𝑄= 𝐾= 𝑉= 𝐼2."
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_196",
+                "page": 92,
+                "content": "83\nWeek 8 — Large Language Models: Pretraining and\nAdaptation\nLearning Outcomes\nBy the end of this week you should be able to:\n1. Explain sub-word tokenisation and why byte-pair encoding is used.\n2. State the next-token objective and explain why it scales without labelled data.\n3. Describe the three training stages: pretraining, instruction tuning, alignment.\n4. State what scaling laws predict and what “emergent ability” means.\n5. Explain the limitations that follow from the training objective: cutoff, hallucination, context\nlimit.\n6. Compare decoding strategies and choose sensible generation settings.\n7. Fine-tune a pretrained model with LoRA and explain why it works.\n8.1 From architecture to model\nWeek 7 gave the architecture. This week is about what happens when a decoder-only transformer is\ntrained on a very large amount of text — and why that produced a qualitative change rather than\nmerely a better language model.\n8.2 Tokenisation"
+            }
+        ]
+    },
+    {
+        "id": "Q8",
+        "question": "How are embeddings used in semantic retrieval?",
+        "relevant_chunk_ids": [],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_220",
+                "page": 104,
+                "content": "the same words. Keyword search fails the moment the user writes “car” and the document says\n“automobile”.\nDefinition\nAn embedding is a mapping from a piece of text to a vector in ℝ𝑑 (typically 𝑑= 384 to 1536),\ntrained so that texts with similar meaning have vectors that point in similar directions."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_232",
+                "page": 110,
+                "content": "101\nThis is the same discipline as never trusting user input in a web application. The lesson is old;\nonly the channel is new.\n9.9 Putting the week together\nA realistic small system looks like this:\nLayer\nChoice\nWhy\nChunking\n300 tokens, 15% overlap, split\non headings\none idea per chunk\nEmbedding\na small multilingual model\nArabic and English in one\ncorpus\nIndex\nFAISS or pgvector\nmillions of vectors, millisecond\nsearch\nRetrieval\ntop 5, plus a keyword search\nmerged in\nsemantics misses exact\nidentifiers\nPrompt\nexplicit “use only the context”,\ncite the source\ngrounding and provenance\nDecoding\ntemperature 0.1\nfacts, not creativity\nEvaluation\n50 questions, recall@5 and\nfaithfulness\nmeasured, not assumed\nTip\nHybrid retrieval — combining embedding search with old-fashioned keyword (BM25) search —\nis one of the highest-value additions. Embeddings are excellent at meaning and poor at exact\nstrings: a product code, a clause number or a variable name is retrieved far more reliably by"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_342",
+                "page": 160,
+                "content": "151\nVector database. An index over embeddings answering nearest-neighbour queries in milliseconds\n— FAISS, Chroma, pgvector, Qdrant. (Ch. 9)\nZero-shot. Performing a task with no examples and no training for it — from an instruction, or from\nlabel strings in a shared embedding space. (Ch. 9, 10)"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_248",
+                "page": 117,
+                "content": "108\n•\nZero-shot classification — embed the image, embed the strings \"a photo of a cat\", \"a\nphoto of a dog\", take the nearest. No training on those classes.\n•\nImage search by description — exactly Week 9’s RAG, with an image corpus.\n•\nText conditioning for generation — the text encoder output is already in a space an image\nmodel can use.\n•\nEvaluation — CLIP score measures how well a generated image matches its prompt.\nKey Idea\nA shared embedding space is the general mechanism for connecting modalities. Train two\nencoders so that corresponding pairs land in the same place, and every operation you had in one\nmodality becomes available across both.\nThis is the same idea as Week 9’s embeddings, extended from “text near text” to “image near\ntext”.\n10.6 Multimodal language models\nA modern assistant can be shown a photograph and asked about it. The architecture is less dramatic\nthan it sounds.\nThe language model is not modified. Only the bridge is trained."
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_221",
+                "page": 105,
+                "content": "96\nSimilar meanings are close in the space, even with no words in common.\nSimilarity is measured by the cosine of the angle between the vectors:\nsim(𝒖, 𝒗) =\n𝒖⋅𝒗\n‖𝒖‖ ‖𝒗‖\nwhich ranges from −1 to 1 and, importantly, ignores vector length — so a long passage and a short\nquestion can still be compared fairly.\nNote\nWhy cosine rather than Euclidean distance. Embedding magnitude tends to correlate with text\nlength and with token frequency rather than with meaning. Normalising it away leaves only\ndirection, which is what was trained to carry the semantics. In practice vectors are often pre-\nnormalised, after which cosine similarity and the dot product are the same computation.\nA vector database (FAISS, Chroma, pgvector, Qdrant) stores millions of such vectors and answers\n“which 𝑘 are nearest to this one” in milliseconds, using an approximate nearest-neighbour index\nrather than comparing against every vector.\n9.5 Retrieval-augmented generation"
+            }
+        ]
+    },
+    {
+        "id": "Q9",
+        "question": "How does a diffusion model generate images?",
+        "relevant_chunk_ids": [],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_244",
+                "page": 115,
+                "content": "106\n10.3 Latent diffusion: the idea that made it practical\nDenoising a 512×512×3 image means running a large network over 786,432 values, fifty times, per\nimage. That is why early diffusion models were research artefacts.\nCompress first, denoise in the compressed space, decode once.\nDefinition\nLatent diffusion trains a VAE to compress images into a much smaller latent space (512×512×3\n→ 64×64×4), runs the entire diffusion process in that latent space, and decodes to pixels only\nonce at the end.\n512 × 512 × 3\n64 × 64 × 4\n= 786,432\n16,384 = 48 × fewer values per step\nKey Idea\nLatent diffusion is why image generation runs on a consumer GPU rather than a data centre. The\ninsight is that perceptually irrelevant detail can be left to the decoder: the diffusion model\nonly needs to get the structure right, and the VAE restores texture.\nThis is Stable Diffusion’s central contribution, and the same pattern — do the expensive iterative"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_242",
+                "page": 114,
+                "content": "105\nfor images in loader:\nt = torch.randint(0, T, (images.size(0),), device=dev) # random step\nnoise = torch.randn_like(images)\nnoisy = sqrt_ab[t] * images + sqrt_1mab[t] * noise # one shot\npred = model(noisy, t) # predict the noise that was added\nloss = F.mse_loss(pred, noise) # that is the entire objective\nloss.backward(); opt.step(); opt.zero_grad()\nKey Idea\nThe whole of diffusion training is: add a random amount of noise to a real image, and learn\nto predict the noise.\nThere is no adversary, no balancing act, no mode collapse — just mean squared error. Everything\nelse in this section is engineering on top of that one loss.\nNote\nWhy predict the noise rather than the clean image? They are algebraically equivalent —\nknowing 𝑥𝑡 and 𝜖 gives 𝑥0 — but predicting 𝜖 is better conditioned. At high noise levels the clean\nimage is almost entirely unknown and the target has enormous variance; the noise, by contrast,"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_254",
+                "page": 119,
+                "content": "8. Bias audit. Generate 20 images for each of four occupation prompts. Tabulate the apparent\ndistribution and write a short paragraph on what you found and what you would do about it.\nSummary\n• Image generation needs a different mechanism from text because images are continuous and\nhave no natural ordering.\n• Diffusion: a fixed forward process adds noise; a learned reverse process removes it, one step at\na time.\n• Training is MSE on the predicted noise — no adversary, which is why diffusion displaced\nGANs despite slower sampling.\n• Predicting 𝜖 rather than 𝑥0 keeps the target’s scale constant across noise levels."
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_255",
+                "page": 120,
+                "content": "111\n• Latent diffusion denoises in a 48× smaller space and decodes once — this is what made\ngeneration practical.\n• Text conditions generation through cross-attention; classifier-free guidance trades diversity\nfor prompt adherence at double the compute.\n• CLIP puts images and text in one embedding space, enabling zero-shot classification, cross-\nmodal search and text conditioning.\n• A multimodal LLM projects image patches into the token embedding space. The language\nmodel is unchanged.\n• Cheap fabrication makes provenance, data consent and bias auditing engineering\nrequirements, not commentary.\nSelf-check\n1. Why can a diffusion model not simply be replaced by an autoregressive model over pixels?\n2. Which of the two diffusion processes is learned, and what exactly does the network predict?\n3. Why is predicting the noise better conditioned than predicting the clean image?\n4. Give the compression factor of latent diffusion for 512×512×3 → 64×64×4, and say why it\nmatters."
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_245",
+                "page": 115,
+                "content": "This is Stable Diffusion’s central contribution, and the same pattern — do the expensive iterative\nwork in a compressed representation — recurs throughout applied deep learning.\n10.4 Conditioning on text\nA model that generates some image is a curiosity. The useful version generates the image you asked\nfor.\nThe mechanism is cross-attention, exactly as in Week 7. The prompt is encoded by a text encoder\ninto a sequence of vectors; every block of the denoising U-Net attends to that sequence, with the\nimage features as queries and the text as keys and values. The prompt therefore influences every\nstep of denoising, at every spatial scale.\nClassifier-free guidance\nConditioning alone produces images that follow the prompt only loosely. The fix is simple and\nslightly surprising: run the model twice at each step — once with the prompt, once with an empty\nprompt — and extrapolate away from the unconditional prediction.\n𝜖̂ = 𝜖⌀+ 𝑤 (𝜖text −𝜖⌀)"
+            }
+        ]
+    },
+    {
+        "id": "Q10",
+        "question": "What is the difference between supervised learning and reinforcement learning?",
+        "relevant_chunk_ids": [],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_258",
+                "page": 121,
+                "content": "Weeks 2–10 were almost entirely supervised: the right answer existed, and the loss measured the\ndistance to it. Reinforcement learning applies where that answer does not exist.\nKey Idea\nThe distinction is between instructive and evaluative feedback.\nSupervised learning tells you what you should have done. Reinforcement learning tells you only\nhow good what you did was — a single number, often delayed, and it never reveals what the\nbetter action would have been.\nEverything difficult about RL follows from that one difference.\nConsider learning to play chess. No one can label every position with the correct move — if they\ncould, you would not need to learn. But at the end of a game there is a number: win, lose or draw.\nThat is the setting."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_276",
+                "page": 130,
+                "content": "121\n7. Fine-tune a small model with DPO using trl, on 200 preference pairs. Compare outputs\nbefore and after.\n8. Reward hacking. Design a reward that is easy to hack (e.g. reward output length) and\ndemonstrate the model exploiting it. Then add a KL penalty and show the effect.\nSummary\n• RL learns from evaluative feedback — a scalar reward — rather than instructive labels.\n• An MDP is (𝑆, 𝐴, 𝑃, 𝑅, 𝛾); the goal is to maximise the discounted return. 𝛾 sets the planning\nhorizon, about 1/(1 −𝛾) steps.\n• The two hard problems are credit assignment (solved by value functions) and exploration\n(solved by acting deliberately sub-optimally).\n• Q-learning moves an estimate towards the TD target 𝑟+ 𝛾max𝑎′𝑄(𝑠′, 𝑎′) — learning from a\nprediction, not from the final return.\n• Deep RL needs experience replay (decorrelate the data) and a target network (stop the\ntarget moving with the update).\n• PPO is the workhorse: actor-critic with a clipped objective that bounds each policy update."
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_62",
+                "page": 22,
+                "content": "13\nGrey: what your prerequisite covered. Coloured: this course.\nNothing in the grey row is obsolete. A* still routes vehicles, logic still drives verification, and\nprobability underlies every model in this course. What changed is that the perception and\nrepresentation layers are now learned.\n1.3 The three paradigms\nWhich paradigm you are in is decided by what the data contains, not by how the task feels.\nSupervised learning\nEach example comes with the correct answer. The model learns a mapping 𝑓: 𝑋→𝑌.\nEach row is one example; the last column is the target.\n•\nClassification — 𝑦 is a category. Is this email spam? Which of 1,000 objects is in this image?\nWhich token comes next?\n•\nRegression — 𝑦 is a number. What will this house sell for? How many units will we ship?\nSupervised learning covers Weeks 2–8 of this course. Even a language model is supervised: the\n“label” for each position is simply the next token in the text, which the data provides for free."
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_60",
+                "page": 21,
+                "content": "12\nDefinition\nMachine learning is the construction of programs whose behaviour is determined by data rather\nthan by explicit instructions.\nFormally, a system learns from experience 𝐸 with respect to task 𝑇 and performance measure 𝑃 if\nits performance at 𝑇, as measured by 𝑃, improves with 𝐸. (Tom Mitchell, 1997.)\nThe definition is worth taking literally, because it names the three things you must identify in every\nproject: the task, the experience (data), and the measure. If you cannot state all three, you do not\nyet have a machine-learning problem.\n1.2 Four eras\nEach era removed the limitation of the one before it.\nEra\nWho writes what\nLimitation it removed\nLimitation it kept\nSymbolic AI (1956–\n1990s)\nhumans write the rules\n—\ncannot handle\nperception, or\nexceptions\nStatistical ML (1990s–\n2010s)\nhumans write the\nfeatures, the machine\nlearns the weights\nrules no longer need\narticulating\nfeature engineering is\nslow and domain-\nspecific\nDeep learning (2012–)\nthe machine learns the"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_257",
+                "page": 121,
+                "content": "112\nWeek 11 — Reinforcement Learning and RLHF\nLearning Outcomes\nBy the end of this week you should be able to:\n1. Formulate a problem as a Markov decision process and identify states, actions, rewards and\nthe discount factor.\n2. Explain credit assignment and exploration, and why they are the two central difficulties of RL.\n3. Derive and apply the Q-learning update rule.\n4. Distinguish value-based, policy-based and actor-critic methods, and say when each is\nappropriate.\n5. Explain deep Q-networks and why experience replay and a target network are needed.\n6. Describe the RLHF pipeline and justify the use of pairwise comparisons.\n7. Explain reward hacking and the role of the KL penalty.\n8. Compare RLHF with DPO and state what alignment training can and cannot achieve.\n11.1 A third kind of learning\nThree paradigms, distinguished by what the feedback tells you.\nWeeks 2–10 were almost entirely supervised: the right answer existed, and the loss measured the"
+            }
+        ]
+    },
+    {
+        "id": "Q11",
+        "question": "What is RLHF and why is it used?",
+        "relevant_chunk_ids": [
+            "chunk_267",
+            "chunk_270",
+            "chunk_338"
+        ],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_270",
+                "page": 127,
+                "content": "scores highly and the true objective does not.\nLanguage-model examples are easy to observe: responses become longer because raters mildly\npreferred detail; the model hedges constantly because hedged answers are rarely marked wrong; it\nagrees with whatever the user asserted, because raters preferred agreement.\nKey Idea\nThe fix is the KL penalty. The objective becomes\n𝔼[𝑟𝜙(𝑥, 𝑦)] −𝛽 KL(𝜋𝜃 ∥ 𝜋ref)\nwhere 𝜋ref is the instruction-tuned model before RL. The agent is paid for reward but charged for\ndeparting from the reference model, which confines it to a region where the reward model was\ntrained and is meaningful.\n𝛽 is the single most consequential hyperparameter in RLHF. Too large and nothing changes; too\nsmall and the model drifts into gibberish that the reward model happens to score well."
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_339",
+                "page": 159,
+                "content": "Sycophancy. A model agreeing with whatever the user asserted. A faithful reproduction of\npreference data in which raters preferred agreement. (Ch. 11)\nTemperature. Dividing logits by 𝑇 before the softmax. 𝑇< 1 sharpens, 𝑇> 1 flattens. Near 0 for\nanything parsed by code. (Ch. 8)\nTemporal-difference learning. Improving one prediction using a later prediction rather than\nwaiting for the true return. What makes RL practical. (Ch. 11)\nTest set. Data used once, to report final performance. Any tuning against it destroys its purpose. (Ch.\n2)\nTokenisation. Converting text to the discrete units a model consumes. See BPE. Non-English text\ntypically costs more tokens per word. (Ch. 8)\nTop-𝑘 / top-𝑝 sampling. Restricting sampling to the 𝑘 most likely tokens, or to the smallest set with\ncumulative mass 𝑝. Top-𝑝 adapts to the model’s confidence. (Ch. 8)\nTransfer learning. Reusing a model pretrained on a large dataset for a task with little data. Usually"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_267",
+                "page": 126,
+                "content": "117\n11.6 RLHF: aligning a language model\nWeek 8 left a pretrained model that continues text, and an instruction-tuned model that answers.\nNeither is reliably helpful, honest or harmless, and it is not obvious how to write a loss function for\nthose properties.\nKey Idea\nYou cannot write down a loss for “a good answer”. But a person can look at two answers and say\nwhich is better.\nRLHF turns that observation into a training signal: learn a reward model from human\ncomparisons, then optimise the language model against it.\nThe full pipeline. Only the last two boxes are reinforcement learning.\nStage 1 — collect comparisons. Sample two responses to the same prompt and ask a person\nwhich they prefer.\nStage 2 — train a reward model. A network 𝑟𝜙(prompt,response) is trained so that the preferred\nresponse scores higher:\nℒ= −log𝜎(𝑟𝜙(𝑥, 𝑦𝑤) −𝑟𝜙(𝑥, 𝑦𝑙))\nwhere 𝑦𝑤 is the preferred (“winning”) response. Only the difference in scores is constrained, which is\nexactly what a comparison tells you."
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_338",
+                "page": 159,
+                "content": "150\nRLHF. Reinforcement learning from human feedback: learn a reward model from pairwise\ncomparisons, then optimise the policy against it with PPO plus a KL penalty. (Ch. 11)\nScaling law. Test loss falls as a power law in model size, data and compute. Predictable enough to\njustify very large training runs in advance. (Ch. 8)\nSelf-attention. Attention where queries, keys and values come from the same sequence. (Ch. 7)\nShadow deployment. Running a model on live traffic and recording predictions without acting on\nthem. The highest-value step in the deployment lifecycle. (Ch. 12)\nSHAP / LIME. Post-hoc feature-attribution methods. Approximate, local and sometimes unstable —\nhypotheses to be tested by intervention, not ground truth. (Ch. 12)\nSilent degradation. A deployed model producing plausible, gradually less correct output, with no\nerror anywhere. The characteristic production failure. (Ch. 12)\nSycophancy. A model agreeing with whatever the user asserted. A faithful reproduction of"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_257",
+                "page": 121,
+                "content": "112\nWeek 11 — Reinforcement Learning and RLHF\nLearning Outcomes\nBy the end of this week you should be able to:\n1. Formulate a problem as a Markov decision process and identify states, actions, rewards and\nthe discount factor.\n2. Explain credit assignment and exploration, and why they are the two central difficulties of RL.\n3. Derive and apply the Q-learning update rule.\n4. Distinguish value-based, policy-based and actor-critic methods, and say when each is\nappropriate.\n5. Explain deep Q-networks and why experience replay and a target network are needed.\n6. Describe the RLHF pipeline and justify the use of pairwise comparisons.\n7. Explain reward hacking and the role of the KL penalty.\n8. Compare RLHF with DPO and state what alignment training can and cannot achieve.\n11.1 A third kind of learning\nThree paradigms, distinguished by what the feedback tells you.\nWeeks 2–10 were almost entirely supervised: the right answer existed, and the loss measured the"
+            }
+        ]
+    },
+    {
+        "id": "Q12",
+        "question": "What is the difference between explainability and fairness in AI?",
+        "relevant_chunk_ids": [
+            "chunk_281",
+            "chunk_283",
+            "chunk_287",
+            "chunk_288"
+        ],
+        "retrieved_chunks": [
+            {
+                "rank": 1,
+                "chunk_id": "chunk_279",
+                "page": 132,
+                "content": "123\nWeek 12 — Trustworthy AI: Explainability, Fairness\nand Deployment\nLearning Outcomes\nBy the end of this week you should be able to:\n1. State why aggregate accuracy is insufficient and report performance disaggregated.\n2. Identify the sources of bias in a machine-learning system and explain why removing a sensitive\nattribute does not remove bias.\n3. State three formal fairness criteria, and explain why they cannot all hold simultaneously.\n4. Choose an explanation method appropriate to the person who needs the explanation.\n5. Explain distribution shift and design monitoring that detects it.\n6. Describe adversarial examples and basic robustness measures.\n7. Lay out a responsible deployment lifecycle, including shadow deployment and staged rollout.\n8. Write a model card and a datasheet, and explain why they matter.\n12.1 The question this week asks\nEleven weeks have been about making models that work. This week asks a different question:"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "chunk_55",
+                "page": 18,
+                "content": "set say — applies unchanged to a language model. Most public claims about AI systems fail\nat exactly this step.\n•\nThe representation argument — convolution, attention, embeddings, latent spaces —\nexplains why each advance worked, which is what lets you evaluate the next one.\n•\nThe engineering conclusions — retrieve for knowledge and fine-tune for behaviour;\nevaluate retrieval and generation separately; a model is not a security boundary;\ndisaggregate before deploying — are not tied to any model.\nRead a paper when you finish this course. You will find that you can follow it, implement its method,\nevaluate it honestly, and say what it should not be used for. That is the outcome the course is\ndesigned for.\nA note on the ethics chapters\nWeek 12 is not an appendix and it is not a compliance exercise. The decisions that determine\nwhether a system is fair, explainable and monitorable — what to predict, which data to collect, which"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "chunk_287",
+                "page": 135,
+                "content": "12.5 Explainability\nThree approaches. The right one depends entirely on who is asking.\nKey Idea\n“Explain the model” is not a well-formed request. Ask first: who needs the explanation, and\nwhat decision will they make with it?"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "chunk_39",
+                "page": 13,
+                "content": "Week 12 — Trustworthy AI: Explainability, Fairness and Deployment ........................................................... 123"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "chunk_60",
+                "page": 21,
+                "content": "12\nDefinition\nMachine learning is the construction of programs whose behaviour is determined by data rather\nthan by explicit instructions.\nFormally, a system learns from experience 𝐸 with respect to task 𝑇 and performance measure 𝑃 if\nits performance at 𝑇, as measured by 𝑃, improves with 𝐸. (Tom Mitchell, 1997.)\nThe definition is worth taking literally, because it names the three things you must identify in every\nproject: the task, the experience (data), and the measure. If you cannot state all three, you do not\nyet have a machine-learning problem.\n1.2 Four eras\nEach era removed the limitation of the one before it.\nEra\nWho writes what\nLimitation it removed\nLimitation it kept\nSymbolic AI (1956–\n1990s)\nhumans write the rules\n—\ncannot handle\nperception, or\nexceptions\nStatistical ML (1990s–\n2010s)\nhumans write the\nfeatures, the machine\nlearns the weights\nrules no longer need\narticulating\nfeature engineering is\nslow and domain-\nspecific\nDeep learning (2012–)\nthe machine learns the"
+            }
+        ]
+    }
+]

@@ -1,0 +1,75 @@
+[
+    {
+        "id": "Q1",
+        "question": "What distinguishes a learning system from a classically programmed system?",
+        "relevant_chunk_ids": [
+            "chunk_58"
+        ]
+    },
+    {
+        "id": "Q2",
+        "question": "What are the three main types of machine learning?",
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q3",
+        "question": "How does backpropagation update neural network weights?",
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q4",
+        "question": "Why is training deep neural networks difficult?",
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q5",
+        "question": "What is the role of convolution in convolutional neural networks?",
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q6",
+        "question": "How does a transformer use self-attention?",
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q7",
+        "question": "What is the difference between encoder-only and decoder-only language models?",
+        "relevant_chunk_ids": [
+            "chunk_182"
+        ]
+    },
+    {
+        "id": "Q8",
+        "question": "How are embeddings used in semantic retrieval?",
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q9",
+        "question": "How does a diffusion model generate images?",
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q10",
+        "question": "What is the difference between supervised learning and reinforcement learning?",
+        "relevant_chunk_ids": []
+    },
+    {
+        "id": "Q11",
+        "question": "What is RLHF and why is it used?",
+        "relevant_chunk_ids": [
+            "chunk_267",
+            "chunk_270",
+            "chunk_338"
+        ]
+    },
+    {
+        "id": "Q12",
+        "question": "What is the difference between explainability and fairness in AI?",
+        "relevant_chunk_ids": [
+            "chunk_281",
+            "chunk_283",
+            "chunk_287",
+            "chunk_288"
+        ]
+    }
+]
