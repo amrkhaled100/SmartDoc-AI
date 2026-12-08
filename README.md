@@ -6,7 +6,7 @@ An intelligent Retrieval-Augmented Generation (RAG) system designed to retrieve 
 
 SmartDoc AI explores how Retrieval-Augmented Generation can improve question answering over academic documents.
 
-The project uses the **CS433 Selected Topics in Artificial Intelligence** course book as its knowledge source. It implements and compares multiple retrieval strategies, then uses a Large Language Model (LLM) to generate answers grounded in retrieved document passages.
+The project uses an academic AI course book as its knowledge source. It implements and compares multiple retrieval strategies, then uses a Large Language Model (LLM) to generate answers grounded in retrieved document passages.
 
 ## Objectives
 
@@ -55,6 +55,8 @@ The knowledge source is the CS433 Selected Topics in Artificial Intelligence cou
 - Chunk size: 1,000 characters
 - Chunk overlap: 150 characters
 
+The source PDF is not included in this public repository.
+
 ## Retrieval Experiments
 
 Three retrieval configurations were compared:
@@ -91,12 +93,10 @@ These scores represent automated LLM-based evaluations and are not a substitute 
 ## Project Structure
 
 ```text
-Selected_topic_in_AI/
+SmartDoc-AI/
 │
 ├── experiments/
-│   ├── data/
-│   │   └── CS433_AI_Book.pdf
-│   │
+│   ├── data/                         # Local source PDF (not committed)
 │   ├── SmartDoc_AI.ipynb
 │   ├── baseline_evaluation.csv
 │   ├── baseline_summary.csv
@@ -106,9 +106,9 @@ Selected_topic_in_AI/
 │   ├── retrieval_system_summary.csv
 │   └── rewritten_queries.json
 │
-├── .env                  # Local API key (not committed)
 ├── .gitignore
-└── README.md
+├── README.md
+└── .env                              # Local API key (not committed)
 ```
 
 ## Getting Started
@@ -150,12 +150,22 @@ GROQ_API_KEY=your_groq_api_key
 
 Never commit your actual API key.
 
-### 5. Run the Notebook
+### 5. Add the Source PDF
+
+Place the course PDF in:
+
+```text
+experiments/data/CS433_AI_Book.pdf
+```
+
+The source PDF is excluded from Git and must be provided locally.
+
+### 6. Run the Notebook
 
 Open:
 
 ```text
-experiments/SmartDoc_AI_Cleaned.ipynb
+experiments/SmartDoc_AI.ipynb
 ```
 
 Run the notebook cells sequentially.
@@ -174,6 +184,3 @@ Run the notebook cells sequentially.
 The current implementation focuses on the RAG pipeline, retrieval experiments, answer generation, and evaluation in a Jupyter Notebook.
 
 The Next.js frontend and additional production features are planned future improvements.
-
-
-Computer Science Student | AI & Generative AI Enthusiast
